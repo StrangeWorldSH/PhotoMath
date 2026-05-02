@@ -25,7 +25,7 @@
             position: relative;
         }
 
-        /* Canvas para el fondo y las partículas */
+        /* Fondo dinámico */
         #master-canvas {
             position: fixed;
             top: 0; left: 0;
@@ -33,7 +33,7 @@
             pointer-events: none;
         }
 
-        /* Interfaz de Escaneo (HUD) */
+        /* HUD de escaneo */
         .hud-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -50,20 +50,23 @@
             animation: scan 4s linear infinite;
         }
 
-        /* Navegación App-Style */
+        /* Navegación */
         nav {
             position: fixed;
-            bottom: 30px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 100;
             background: var(--glass);
             border: 1px solid var(--accent);
-            border-radius: 20px;
+            border-radius: 15px;
             display: flex;
-            padding: 5px;
+            padding: 4px;
             backdrop-filter: blur(10px);
             box-shadow: var(--neon);
+            width: 95%;
+            max-width: 600px;
+            justify-content: space-around;
         }
 
         nav button {
@@ -71,16 +74,18 @@
             border: none;
             color: #666;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.6rem;
-            padding: 12px 20px;
+            font-size: 0.55rem;
+            padding: 12px 5px;
             cursor: pointer;
             transition: 0.3s;
             text-transform: uppercase;
+            flex: 1;
+            text-align: center;
         }
 
         nav button.active { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
 
-        /* Contenedor de Contenido */
+        /* Contenido */
         main {
             position: relative;
             z-index: 10;
@@ -99,27 +104,30 @@
             max-width: 500px;
             width: 100%;
             display: none;
-            position: relative;
             box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            max-height: 80vh;
+            overflow-y: auto;
         }
 
         .content-card.active { display: block; animation: zoomIn 0.4s ease-out; }
 
         @keyframes zoomIn {
-            from { opacity: 0; transform: scale(0.8); filter: blur(10px); }
+            from { opacity: 0; transform: scale(0.95); filter: blur(10px); }
             to { opacity: 1; transform: scale(1); filter: blur(0); }
         }
 
-        h1, h2 {
+        h1 {
             font-family: 'Orbitron', sans-serif;
             color: var(--accent);
             margin-bottom: 20px;
             font-weight: 900;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        p { font-size: 0.85rem; line-height: 1.6; color: #bbb; margin-bottom: 15px; }
+        p { font-size: 0.85rem; line-height: 1.7; color: #ccc; margin-bottom: 15px; }
 
         .tech-tag {
             display: inline-block;
@@ -128,21 +136,17 @@
             padding: 4px 10px;
             border-radius: 5px;
             font-size: 0.7rem;
-            margin: 5px;
+            margin: 4px;
             border: 1px solid rgba(251, 77, 61, 0.3);
+            font-weight: bold;
         }
 
-        @keyframes scan {
-            0% { top: 0; }
-            100% { top: 100%; }
-        }
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
 
-        /* Estilo móvil */
         @media (max-width: 480px) {
-            .content-card { padding: 20px; }
             h1 { font-size: 1.1rem; }
-            nav { width: 90%; justify-content: space-between; }
-            nav button { padding: 10px; font-size: 0.5rem; }
+            nav button { font-size: 0.45rem; padding: 10px 2px; }
+            .content-card { padding: 20px; }
         }
     </style>
 </head>
@@ -155,44 +159,55 @@
     </div>
 
     <nav>
-        <button onclick="snapTo('scan')" id="nav-scan" class="active">Escaneo</button>
-        <button onclick="snapTo('engine')" id="nav-engine">Algoritmo</button>
-        <button onclick="snapTo('future')" id="nav-future">Futuro</button>
+        <button onclick="snapTo('sec1')" id="nav-sec1" class="active">Visión</button>
+        <button onclick="snapTo('sec2')" id="nav-sec2">Análisis</button>
+        <button onclick="snapTo('sec3')" id="nav-sec3">Método</button>
+        <button onclick="snapTo('sec4')" id="nav-sec4">Interactividad</button>
     </nav>
 
     <main id="container">
-        <section id="scan" class="content-card active">
-            <h1>SISTEMA DE VISIÓN</h1>
-            <p>PhotoMath utiliza <strong>Deep Learning</strong> para procesar la entrada de la cámara en tiempo real. No solo lee texto, interpreta la caligrafía mediante:</p>
-            <span class="tech-tag">CNN Networks</span>
-            <span class="tech-tag">OCR avanzado</span>
-            <span class="tech-tag">TensorFlow Lite</span>
-            <p style="margin-top:15px;">El sistema separa el ruido del fondo, identifica los operadores matemáticos y digitaliza la ecuación en una estructura de árbol binario.</p>
+        <!-- SECCIÓN 1: VISIÓN -->
+        <section id="sec1" class="content-card active">
+            <h1>Arquitectura OCR</h1>
+            <p>La base de PhotoMath reside en <strong>Redes Neuronales Convolucionales (CNN)</strong>. El sistema procesa píxeles en tiempo real para segmentar símbolos matemáticos con precisión quirúrgica.</p>
+            <div class="tech-tag">Deep Learning</div>
+            <div class="tech-tag">TensorFlow Edge</div>
+            <p style="margin-top:10px;">Incluso con caligrafía irregular, la IA identifica patrones y digitaliza la ecuación en una estructura de árbol binario lista para el cálculo.</p>
         </section>
 
-        <section id="engine" class="content-card">
-            <h2>CÓMPUTO SIMBÓLICO</h2>
-            <p>Una vez digitalizada, la IA no "adivina" el resultado. Utiliza un <strong>Sistema de Álgebra Computacional (CAS)</strong> que aplica reglas lógicas puras.</p>
-            <p>Diferencia entre $x$ como variable y $\times$ como operador, permitiendo resolver desde aritmética básica hasta cálculo diferencial complejo.</p>
-            <div class="tech-tag">Computación Simbólica</div>
-            <div class="tech-tag">Heurística Lógica</div>
+        <!-- SECCIÓN 2: ANÁLISIS -->
+        <section id="sec2" class="content-card">
+            <h1>NLP Dinámico</h1>
+            <p>Para resolver problemas de texto, PhotoMath aplica <strong>Procesamiento de Lenguaje Natural</strong>. La IA extrae entidades y traduce el lenguaje humano a variables lógicas.</p>
+            <div class="tech-tag">Entity Extraction</div>
+            <div class="tech-tag">Logic Mapping</div>
+            <p style="margin-top:10px;">El sistema no solo opera números; entiende el contexto físico de los enunciados para asegurar una resolución coherente.</p>
         </section>
 
-        <section id="future" class="content-card">
-            <h2>EDUCACIÓN ADAPTATIVA</h2>
-            <p>El objetivo final es la <strong>Explicabilidad</strong>. La IA desglosa la solución en pasos atómicos para que el usuario aprenda la metodología, no solo el resultado.</p>
-            <p>En 2026, la IA predice en qué paso el estudiante se confundirá basándose en patrones de errores previos.</p>
+        <!-- SECCIÓN 3: MÉTODO -->
+        <section id="sec3" class="content-card">
+            <h1>IA Explicativa</h1>
+            <p>El núcleo pedagógico se basa en el <strong>Andamiaje Cognitivo</strong>. El objetivo no es la respuesta, sino la trazabilidad del proceso lógico paso a paso.</p>
+            <div class="tech-tag">Step-by-Step Logic</div>
             <div class="tech-tag">Predictive Learning</div>
-            <div class="tech-tag">Step-by-Step AI</div>
+            <p style="margin-top:10px;">La IA predice los puntos críticos de error del usuario, ofreciendo micro-explicaciones donde más se necesitan para reforzar el aprendizaje.</p>
+        </section>
+
+        <!-- SECCIÓN 4: INTERACTIVIDAD -->
+        <section id="sec4" class="content-card">
+            <h1>Motor Geométrico</h1>
+            <p>PhotoMath transforma abstracciones en geometría tangible. Al detectar una función, el sistema despliega un <strong>Gráfico Dinámico Interactivo</strong>.</p>
+            <div class="tech-tag">Mixed Reality</div>
+            <div class="tech-tag">Dynamic Graphing</div>
+            <p style="margin-top:10px;">La visualización permite manipular variables en tiempo real, facilitando la comprensión profunda de comportamientos algebraicos complejos.</p>
         </section>
     </main>
 
     <script>
         const canvas = document.getElementById('master-canvas');
         const ctx = canvas.getContext('2d');
-        let width, height;
-        let particles = [];
-        const mathSymbols = ['∫', '∑', '√', 'π', '∞', '∆', 'λ', 'θ', 'x', 'y', '+', '÷'];
+        let width, height, particles = [];
+        const symbols = ['∫', '∑', '√', 'π', '∞', '∆', 'λ', 'θ', 'x', '+', '÷'];
 
         function resize() {
             width = canvas.width = window.innerWidth;
@@ -201,43 +216,38 @@
         window.addEventListener('resize', resize);
         resize();
 
-        // Partículas del fondo (Grid matemático)
         class GridLine {
             constructor() { this.reset(); }
             reset() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
-                this.s = Math.random() * 2;
-                this.a = Math.random() * 0.3;
+                this.s = Math.random() * 1.5;
+                this.a = Math.random() * 0.15;
             }
             draw() {
                 ctx.strokeStyle = `rgba(251, 77, 61, ${this.a})`;
                 ctx.beginPath();
-                ctx.moveTo(this.x, 0);
-                ctx.lineTo(this.x, height);
+                ctx.moveTo(this.x, 0); ctx.lineTo(this.x, height);
                 ctx.stroke();
                 this.x += this.s;
                 if (this.x > width) this.x = 0;
             }
         }
 
-        // Efecto Thanos (Explosión de símbolos)
         class Dust {
             constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.symbol = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
-                this.size = Math.random() * 14 + 10;
-                this.vx = (Math.random() - 0.5) * 15;
-                this.vy = (Math.random() - 0.5) * 15 - 5;
+                this.x = x; this.y = y;
+                this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+                this.size = Math.random() * 10 + 8;
+                this.vx = (Math.random() - 0.5) * 12;
+                this.vy = (Math.random() - 0.5) * 12 - 3;
                 this.alpha = 1;
                 this.gravity = 0.2;
             }
             update() {
-                this.x += this.vx;
-                this.y += this.vy;
+                this.x += this.vx; this.y += this.vy;
                 this.vy += this.gravity;
-                this.alpha -= 0.02;
+                this.alpha -= 0.025;
             }
             draw() {
                 ctx.fillStyle = `rgba(251, 77, 61, ${this.alpha})`;
@@ -246,51 +256,40 @@
             }
         }
 
-        const grid = Array.from({length: 20}, () => new GridLine());
+        const grid = Array.from({length: 12}, () => new GridLine());
 
         function animate() {
             ctx.fillStyle = '#050507';
             ctx.fillRect(0, 0, width, height);
-            
             grid.forEach(l => l.draw());
-            
             particles = particles.filter(p => p.alpha > 0);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            
+            particles.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(animate);
         }
         animate();
 
-        function snapTo(sectionId) {
+        function snapTo(id) {
             const current = document.querySelector('.content-card.active');
-            const target = document.getElementById(sectionId);
-            
-            if (current.id === sectionId) return;
+            const target = document.getElementById(id);
+            if (current.id === id) return;
 
-            // Actualizar Nav
             document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-            document.getElementById('nav-' + sectionId).classList.add('active');
+            document.getElementById('nav-' + id).classList.add('active');
 
-            // Lanzar partículas desde la posición de la card actual (Efecto Thanos)
             const rect = current.getBoundingClientRect();
-            for(let i=0; i<60; i++) {
+            for(let i=0; i<45; i++) {
                 particles.push(new Dust(
                     rect.left + Math.random() * rect.width,
                     rect.top + Math.random() * rect.height
                 ));
             }
 
-            // Ocultar actual y mostrar siguiente
             current.style.display = 'none';
             current.classList.remove('active');
-            
             setTimeout(() => {
                 target.style.display = 'block';
                 target.classList.add('active');
-            }, 50);
+            }, 60);
         }
     </script>
 </body>
